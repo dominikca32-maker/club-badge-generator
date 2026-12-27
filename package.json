@@ -1,0 +1,27 @@
+{
+  "name": "club-badge-generator",
+  "version": "1.0.0",
+  "description": "Procedural football club badges as SVG: abstract heraldic geometry, no licensed crests. Includes a browser editor.",
+  "license": "MIT",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./editor": "./editor/BadgeStudio.jsx",
+    "./editor.css": "./editor/badgeStudio.css"
+  },
+  "files": ["src", "editor/BadgeStudio.jsx", "editor/badgeStudio.css", "LICENSE", "README.md"],
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.js"
+  },
+  "keywords": ["badge", "crest", "logo", "svg", "generator", "football", "soccer", "procedural"],
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.1.2",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "vite": "^8.3.4"
+  }
+}

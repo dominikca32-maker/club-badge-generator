@@ -1,0 +1,162 @@
+/* Badge studio: options are pictures, not words. Reads --app-border, --app-card, --app-muted, --app-accent, --type-ui, --radius-pill. */
+
+.badge-studio {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.badge-studio__stage {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.badge-studio__sizes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.badge-studio__slot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid color-mix(in srgb, var(--app-border) 70%, transparent);
+  border-radius: 14px;
+  padding: 10px;
+}
+
+.badge-studio__slot--light {
+  background: #f4f4f5;
+}
+
+.badge-studio__slot--dark {
+  background: #18181b;
+}
+
+.badge-studio__slot img {
+  object-fit: contain;
+}
+
+.badge-studio__hint,
+.badge-studio__note {
+  margin: 0;
+  color: var(--app-muted);
+  font-size: var(--type-ui);
+  line-height: 1.4;
+}
+
+.badge-studio__note--warn {
+  color: var(--app-accent);
+  font-weight: 700;
+}
+
+.badge-studio__tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.badge-studio__tool {
+  border: 1px solid color-mix(in srgb, var(--app-border) 70%, transparent);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--app-card) 92%, transparent);
+  padding: 6px 12px;
+  font-size: var(--type-ui);
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.badge-studio__tool:disabled {
+  opacity: 0.45;
+}
+
+.badge-studio__axis.is-muted {
+  opacity: 0.55;
+}
+
+.badge-studio__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.badge-studio__tile {
+  display: inline-flex;
+  height: 44px;
+  width: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--app-card) 88%, transparent);
+  padding: 3px;
+  cursor: pointer;
+}
+
+.badge-studio__tile.is-active {
+  border-color: var(--app-accent);
+  background: color-mix(in srgb, var(--app-accent) 16%, transparent);
+}
+
+.badge-studio__tile img {
+  height: 100%;
+  width: 100%;
+  object-fit: contain;
+}
+
+.badge-studio__fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.badge-studio__field {
+  display: block;
+  min-width: 0;
+}
+
+.badge-studio__colors {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.badge-studio__color {
+  height: 38px;
+  width: 58px;
+  border: 1px solid color-mix(in srgb, var(--app-border) 70%, transparent);
+  border-radius: 10px;
+  padding: 2px;
+}
+
+.badge-studio__swatch {
+  height: 26px;
+  width: 34px;
+  border: 1px solid color-mix(in srgb, var(--app-border) 70%, transparent);
+  border-radius: 8px;
+}
+
+/* Phone: the tile rows scroll instead of breaking the column. */
+@media (max-width: 640px) {
+  .badge-studio__row {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: thin;
+  }
+
+  .badge-studio__tile {
+    flex: 0 0 auto;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .badge-studio__tile {
+    transition: border-color 120ms ease, background-color 120ms ease;
+  }
+}
